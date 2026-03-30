@@ -1,0 +1,23 @@
+# 1. Arquivos Compilados (C/C++)
+# Em C, nós versionamos o código-fonte (.c e .h), nunca o executável.
+*.exe
+*.o
+*.out
+*.dll
+
+# 2. Arquivos de Dados do Projeto (Regra do TP01)
+# O professor exigiu que os arquivos CSV não fossem enviados.
+# Isso garante que a base de dados pesada não suba para o GitHub.
+*.csv
+
+# 3. Arquivos de Sistema Operacional (Windows)
+# O Windows costuma gerar arquivos temporários de miniatura e cache de pastas.
+Thumbs.db
+Desktop.ini
+
+# 4. Arquivos e Pastas de IDEs (Editores de Código)
+# Suas configurações pessoais de editor não devem ir para o repositório da equipe.
+.vscode/
+.idea/
+*.cbp
+*.layout
