@@ -195,7 +195,7 @@ function funcResumo() {
     acc.suspm4_b           += n('suspm4_b');
   });
 
-  const safePct = (num, den) => den === 0 ? 0 : (num / den) * 100;
+  const safePct = (num, den) => den <= 0 ? 0 : (num / den) * 100;
 
   const summaryHeaders = [
     'sigla_tribunal','julgados_2026',
@@ -203,29 +203,29 @@ function funcResumo() {
   ];
 
   const summaryRows = Object.entries(tribunais).map(([sigla, a]) => {
-    // Meta1: julgados / (casos_novos + dessobrestados + suspensos) * 100
-    //        (subtração trocada por adição conforme enunciado)
+    // Meta1: julgados / (casos_novos + dessobrestados - suspensos) * 100
     const meta1 = safePct(
       a.julgados_2026,
-      a.casos_novos_2026 + a.dessobrestados_2026 + a.suspensos_2026
+      a.casos_novos_2026 + a.dessobrestados_2026 - a.suspensos_2026
     );
 
-    // Meta2A: (julgm2_a / (distm2_a + suspm2_a)) * (1000/7)
-    const meta2a = a.distm2_a + a.suspm2_a === 0
+    // Meta2A: (julgm2_a / (distm2_a - suspm2_a)) * (1000/7)
+    const den2a = a.distm2_a - a.suspm2_a;
+    const meta2a = den2a <= 0
       ? 0
-      : (a.julgm2_a / (a.distm2_a + a.suspm2_a)) * (1000 / 7);
+      : (a.julgm2_a / den2a) * (1000 / 7);
 
-    // Meta2Ant: julgm2_ant / (distm2_ant + suspm2_ant + desom2_ant) * 100
+    // Meta2Ant: julgm2_ant / (distm2_ant - suspm2_ant - desom2_ant) * 100
     const meta2ant = safePct(
       a.julgm2_ant,
-      a.distm2_ant + a.suspm2_ant + a.desom2_ant
+      a.distm2_ant - a.suspm2_ant - a.desom2_ant
     );
 
-    // Meta4A: julgm4_a / (distm4_a + suspm4_a) * 100
-    const meta4a = safePct(a.julgm4_a, a.distm4_a + a.suspm4_a);
+    // Meta4A: julgm4_a / (distm4_a - suspm4_a) * 100
+    const meta4a = safePct(a.julgm4_a, a.distm4_a - a.suspm4_a);
 
-    // Meta4B: julgm4_b / (distm4_b + suspm4_b) * 100
-    const meta4b = safePct(a.julgm4_b, a.distm4_b + a.suspm4_b);
+    // Meta4B: julgm4_b / (distm4_b - suspm4_b) * 100
+    const meta4b = safePct(a.julgm4_b, a.distm4_b - a.suspm4_b);
 
     return {
       sigla_tribunal: sigla,

@@ -187,11 +187,11 @@ static void carregarArquivo(Lista *l, const char *caminho) {
  * ================================================================ */
 void concatenarArquivos(Lista *l, const char *diretorio, const char *saida) {
     WIN32_FIND_DATAA ffd;
-    char padrao[MAX_PATH];
+    char padrao[MAX_PATH * 2];
     HANDLE hFind;
     int arquivos = 0;
 
-    snprintf(padrao, MAX_PATH, "%s\\*.csv", diretorio);
+    snprintf(padrao, sizeof(padrao), "%s\\*.csv", diretorio);
     hFind = FindFirstFileA(padrao, &ffd);
     if (hFind == INVALID_HANDLE_VALUE) {
         fprintf(stderr, "Erro: diretorio nao encontrado ou sem arquivos CSV.\n");
@@ -200,8 +200,8 @@ void concatenarArquivos(Lista *l, const char *diretorio, const char *saida) {
 
     do {
         if (!(ffd.dwFileAttributes & FILE_ATTRIBUTE_DIRECTORY)) {
-            char caminho[MAX_PATH];
-            snprintf(caminho, MAX_PATH, "%s\\%s", diretorio, ffd.cFileName);
+            char caminho[MAX_PATH * 2];
+            snprintf(caminho, sizeof(caminho), "%s\\%s", diretorio, ffd.cFileName);
             carregarArquivo(l, caminho);
             arquivos++;
             printf("  Carregado: %s\n", ffd.cFileName);
@@ -299,24 +299,24 @@ void gerarResumo(Lista *l, const char *saida) {
     for (i = 0; i < n; i++) {
         Acumulador *a = &acc[i];
 
-        /* Meta1: julgados / (casos_novos + dessobrestados + suspensos) * 100 */
-        double den1  = (double)(a->casos_novos + a->dessobrestados + a->suspensos);
+        /* Meta1: julgados / (casos_novos + dessobrestados - suspensos) * 100 */
+        double den1  = (double)(a->casos_novos + a->dessobrestados - a->suspensos);
         double meta1 = den1 > 0.0 ? (a->julgados_2026 / den1) * 100.0 : 0.0;
 
-        /* Meta2A: (julgm2_a / (distm2_a + suspm2_a)) * (1000/7) */
-        double den2a  = (double)(a->distm2_a + a->suspm2_a);
+        /* Meta2A: (julgm2_a / (distm2_a - suspm2_a)) * (1000/7) */
+        double den2a  = (double)(a->distm2_a - a->suspm2_a);
         double meta2a = den2a > 0.0 ? (a->julgm2_a / den2a) * (1000.0 / 7.0) : 0.0;
 
-        /* Meta2Ant: julgm2_ant / (distm2_ant + suspm2_ant + desom2_ant) * 100 */
-        double den2ant  = (double)(a->distm2_ant + a->suspm2_ant + a->desom2_ant);
+        /* Meta2Ant: julgm2_ant / (distm2_ant - suspm2_ant - desom2_ant) * 100 */
+        double den2ant  = (double)(a->distm2_ant - a->suspm2_ant - a->desom2_ant);
         double meta2ant = den2ant > 0.0 ? (a->julgm2_ant / den2ant) * 100.0 : 0.0;
 
-        /* Meta4A: julgm4_a / (distm4_a + suspm4_a) * 100 */
-        double den4a  = (double)(a->distm4_a + a->suspm4_a);
+        /* Meta4A: julgm4_a / (distm4_a - suspm4_a) * 100 */
+        double den4a  = (double)(a->distm4_a - a->suspm4_a);
         double meta4a = den4a > 0.0 ? (a->julgm4_a / den4a) * 100.0 : 0.0;
 
-        /* Meta4B: julgm4_b / (distm4_b + suspm4_b) * 100 */
-        double den4b  = (double)(a->distm4_b + a->suspm4_b);
+        /* Meta4B: julgm4_b / (distm4_b - suspm4_b) * 100 */
+        double den4b  = (double)(a->distm4_b - a->suspm4_b);
         double meta4b = den4b > 0.0 ? (a->julgm4_b / den4b) * 100.0 : 0.0;
 
         fprintf(out, "%s,%ld,%.2f,%.2f,%.2f,%.2f,%.2f\n",
