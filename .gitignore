@@ -6,9 +6,10 @@
 *.dll
 
 # 2. Arquivos de Dados do Projeto (Regra do TP01)
-# O professor exigiu que os arquivos CSV não fossem enviados.
-# Isso garante que a base de dados pesada não suba para o GitHub.
+# O professor exigiu que os arquivos CSV não fossem enviados no código-fonte.
+# A pasta docs/data/ é uma exceção: os CSVs ficam lá para o deploy web (GitHub Pages).
 *.csv
+!docs/data/*.csv
 
 # 3. Arquivos de Sistema Operacional (Windows)
 # O Windows costuma gerar arquivos temporários de miniatura e cache de pastas.

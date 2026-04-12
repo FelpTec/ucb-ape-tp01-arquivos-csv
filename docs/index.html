@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TP01 — Manipulando Arquivos CSV</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <header>
+    <div class="header-inner">
+      <h1>TP01 — Manipulando Arquivos CSV</h1>
+      <p>Algoritmos e Programação Estruturada · UCB 2026</p>
+    </div>
+  </header>
+
+  <main>
+
+    <!-- FONTE DE DADOS -->
+    <section class="card" id="section-source">
+      <h2>Fonte de Dados</h2>
+      <p>Use a base embutida (27 arquivos TRE) ou faça upload dos seus próprios CSVs.</p>
+      <div class="source-options">
+        <button id="btn-load-builtin" class="btn btn-primary">Carregar Base Embutida</button>
+        <label class="btn btn-secondary" for="upload-input">Upload de CSVs</label>
+        <input type="file" id="upload-input" accept=".csv" multiple hidden />
+      </div>
+      <div id="load-status" class="status-bar hidden"></div>
+    </section>
+
+    <!-- TABS -->
+    <section class="card" id="section-tools">
+      <div class="tabs">
+        <button class="tab active" data-tab="concat">1. Concatenar</button>
+        <button class="tab" data-tab="summary">2. Resumo das Metas</button>
+        <button class="tab" data-tab="filter">3. Filtrar por Município</button>
+      </div>
+
+      <!-- TAB 1: CONCATENAR -->
+      <div class="tab-content active" id="tab-concat">
+        <h3>Concatenar Arquivos</h3>
+        <p>Gera um único CSV com o conteúdo de todos os arquivos carregados.</p>
+        <button id="btn-concat" class="btn btn-primary" disabled>Gerar CSV Concatenado</button>
+        <div id="concat-result" class="result-area hidden">
+          <div class="result-header">
+            <span id="concat-info"></span>
+            <button id="btn-concat-download" class="btn btn-sm">Baixar CSV</button>
+          </div>
+          <div class="table-wrapper">
+            <table id="concat-table"></table>
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB 2: RESUMO -->
+      <div class="tab-content" id="tab-summary">
+        <h3>Resumo das Metas por Tribunal</h3>
+        <p>Calcula totais de julgados e indicadores Meta1, Meta2A, Meta2Ant, Meta4A e Meta4B para cada tribunal.</p>
+        <button id="btn-summary" class="btn btn-primary" disabled>Gerar Resumo</button>
+        <div id="summary-result" class="result-area hidden">
+          <div class="result-header">
+            <span id="summary-info"></span>
+            <button id="btn-summary-download" class="btn btn-sm">Baixar CSV</button>
+          </div>
+          <div class="table-wrapper">
+            <table id="summary-table"></table>
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB 3: FILTRAR -->
+      <div class="tab-content" id="tab-filter">
+        <h3>Filtrar por Município</h3>
+        <div class="filter-row">
+          <input type="text" id="municipio-input" placeholder="Ex: MACAPA" />
+          <button id="btn-filter" class="btn btn-primary" disabled>Filtrar</button>
+        </div>
+        <div id="filter-result" class="result-area hidden">
+          <div class="result-header">
+            <span id="filter-info"></span>
+            <button id="btn-filter-download" class="btn btn-sm">Baixar TXT</button>
+          </div>
+          <div class="table-wrapper">
+            <table id="filter-table"></table>
+          </div>
+        </div>
+      </div>
+
+    </section>
+  </main>
+
+  <footer>
+    <p>
+      Fellipe Timbó Martins Rodrigues · UCB/APE 2026 ·
+      <a href="https://github.com/FelpTec/ucb-ape-tp01-arquivos-csv" target="_blank">Código-fonte no GitHub</a>
+    </p>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
