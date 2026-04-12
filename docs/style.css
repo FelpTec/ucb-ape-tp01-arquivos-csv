@@ -120,6 +120,69 @@ main {
 .tab-content h3 { font-size: 1rem; margin-bottom: 0.35rem; }
 .tab-content > p { color: var(--muted); font-size: 0.85rem; margin-bottom: 1.25rem; }
 
+/* === FÓRMULAS === */
+.formulas-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 0.85rem;
+  margin-bottom: 1.5rem;
+}
+
+.formula-card {
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 0.9rem 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+
+.formula-label {
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--accent);
+}
+
+.formula {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+.frac {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+}
+
+.frac .num,
+.frac .den {
+  font-size: 0.72rem;
+  color: var(--text);
+  white-space: nowrap;
+}
+
+.frac .num {
+  padding-bottom: 3px;
+  border-bottom: 1px solid var(--muted);
+}
+
+.frac .den {
+  padding-top: 3px;
+  color: var(--muted);
+}
+
+.mult {
+  font-size: 0.78rem;
+  color: var(--muted);
+  white-space: nowrap;
+}
+
 /* === FILTER ROW === */
 .filter-row {
   display: flex;

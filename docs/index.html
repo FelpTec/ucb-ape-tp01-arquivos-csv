@@ -57,6 +57,67 @@
       <div class="tab-content" id="tab-summary">
         <h3>Resumo das Metas por Tribunal</h3>
         <p>Calcula totais de julgados e indicadores Meta1, Meta2A, Meta2Ant, Meta4A e Meta4B para cada tribunal.</p>
+
+        <!-- FÓRMULAS -->
+        <div class="formulas-grid">
+
+          <div class="formula-card">
+            <span class="formula-label">Meta 1</span>
+            <div class="formula">
+              <div class="frac">
+                <span class="num">∑ julgados_2026</span>
+                <span class="den">∑ casos_novos_2026 + ∑ dessobrestados_2026 − ∑ suspensos_2026</span>
+              </div>
+              <span class="mult">× 100</span>
+            </div>
+          </div>
+
+          <div class="formula-card">
+            <span class="formula-label">Meta 2A</span>
+            <div class="formula">
+              <div class="frac">
+                <span class="num">∑ julgm2_a</span>
+                <span class="den">∑ distm2_a − ∑ suspm2_a</span>
+              </div>
+              <span class="mult">× 1000/7</span>
+            </div>
+          </div>
+
+          <div class="formula-card">
+            <span class="formula-label">Meta 2Ant</span>
+            <div class="formula">
+              <div class="frac">
+                <span class="num">∑ julgm2_ant</span>
+                <span class="den">∑ distm2_ant − ∑ suspm2_ant − ∑ desom2_ant</span>
+              </div>
+              <span class="mult">× 100</span>
+            </div>
+          </div>
+
+          <div class="formula-card">
+            <span class="formula-label">Meta 4A</span>
+            <div class="formula">
+              <div class="frac">
+                <span class="num">∑ julgm4_a</span>
+                <span class="den">∑ distm4_a − ∑ suspm4_a</span>
+              </div>
+              <span class="mult">× 100</span>
+            </div>
+          </div>
+
+          <div class="formula-card">
+            <span class="formula-label">Meta 4B</span>
+            <div class="formula">
+              <div class="frac">
+                <span class="num">∑ julgm4_b</span>
+                <span class="den">∑ distm4_b − ∑ suspm4_b</span>
+              </div>
+              <span class="mult">× 100</span>
+            </div>
+          </div>
+
+        </div>
+
         <button id="btn-summary" class="btn btn-primary" disabled>Gerar Resumo</button>
         <div id="summary-result" class="result-area hidden">
           <div class="result-header">
