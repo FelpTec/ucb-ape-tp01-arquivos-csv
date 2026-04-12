@@ -137,8 +137,7 @@ function funcConcatenar() {
 
   info.textContent = `${records.length.toLocaleString('pt-BR')} linhas · ${headers.length} colunas`;
 
-  // Exibe primeiras 200 linhas na tabela
-  renderTable('concat-table', headers, records.slice(0, 200));
+  setupPaginatedTable('concat-table', 'concat-pagination', headers, records);
 
   // Guarda para download
   document.getElementById('btn-concat-download').onclick = () =>
@@ -289,7 +288,7 @@ function funcFiltrar() {
   filtered.forEach(r => txtLines.push(headers.map(h => r[h] ?? '').join(',')));
   const txtContent = txtLines.join('\n');
 
-  renderTable('filter-table', headers, filtered);
+  setupPaginatedTable('filter-table', 'filter-pagination', headers, filtered);
 
   const dlBtn = document.getElementById('btn-filter-download');
   dlBtn.style.display = '';
@@ -301,11 +300,19 @@ function funcFiltrar() {
 // ============================================================
 //  HELPERS
 // ============================================================
+const PAGE_SIZE = 100;
+
+// Estado de paginação por tabela
+const pageState = {};
+
 function renderTable(tableId, hdrs, rows) {
   const table = document.getElementById(tableId);
   table.innerHTML = '';
 
-  if (hdrs.length === 0) { table.innerHTML = '<tbody><tr><td>Sem dados.</td></tr></tbody>'; return; }
+  if (hdrs.length === 0) {
+    table.innerHTML = '<tbody><tr><td>Sem dados.</td></tr></tbody>';
+    return;
+  }
 
   const thead = document.createElement('thead');
   const tr    = document.createElement('tr');
@@ -324,6 +331,47 @@ function renderTable(tableId, hdrs, rows) {
     tbody.appendChild(tr);
   });
   table.appendChild(tbody);
+}
+
+function setupPaginatedTable(tableId, paginationId, hdrs, rows) {
+  pageState[tableId] = { hdrs, rows, page: 0 };
+  renderPage(tableId, paginationId);
+}
+
+function renderPage(tableId, paginationId) {
+  const state     = pageState[tableId];
+  const totalPages = Math.ceil(state.rows.length / PAGE_SIZE);
+  const start     = state.page * PAGE_SIZE;
+  const slice     = state.rows.slice(start, start + PAGE_SIZE);
+
+  renderTable(tableId, state.hdrs, slice);
+
+  const pgEl = document.getElementById(paginationId);
+  if (!pgEl) return;
+
+  if (totalPages <= 1) { pgEl.classList.add('hidden'); return; }
+  pgEl.classList.remove('hidden');
+
+  const cur = state.page;
+  pgEl.innerHTML = `
+    <button class="pg-btn" id="${paginationId}-first" ${cur === 0 ? 'disabled' : ''}>«</button>
+    <button class="pg-btn" id="${paginationId}-prev"  ${cur === 0 ? 'disabled' : ''}>‹ Anterior</button>
+    <span class="pg-info">Página ${cur + 1} de ${totalPages} &nbsp;·&nbsp; ${state.rows.length.toLocaleString('pt-BR')} registros</span>
+    <button class="pg-btn" id="${paginationId}-next"  ${cur >= totalPages - 1 ? 'disabled' : ''}>Próxima ›</button>
+    <button class="pg-btn" id="${paginationId}-last"  ${cur >= totalPages - 1 ? 'disabled' : ''}>»</button>
+  `;
+
+  pgEl.querySelector(`#${paginationId}-first`).onclick = () => goToPage(tableId, paginationId, 0);
+  pgEl.querySelector(`#${paginationId}-prev`) .onclick = () => goToPage(tableId, paginationId, cur - 1);
+  pgEl.querySelector(`#${paginationId}-next`) .onclick = () => goToPage(tableId, paginationId, cur + 1);
+  pgEl.querySelector(`#${paginationId}-last`) .onclick = () => goToPage(tableId, paginationId, totalPages - 1);
+}
+
+function goToPage(tableId, paginationId, page) {
+  pageState[tableId].page = page;
+  renderPage(tableId, paginationId);
+  // Scroll até o topo da tabela
+  document.getElementById(tableId).closest('.table-wrapper').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
 }
 
 function downloadFile(filename, content, mime) {

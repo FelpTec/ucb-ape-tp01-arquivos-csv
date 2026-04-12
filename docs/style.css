@@ -247,6 +247,35 @@ tbody td {
 }
 tbody tr:last-child td { border-bottom: none; }
 
+/* === PAGINAÇÃO === */
+.pagination {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.85rem 0 0.25rem;
+  flex-wrap: wrap;
+}
+
+.pg-btn {
+  background: var(--border);
+  color: var(--text);
+  border: none;
+  border-radius: 5px;
+  padding: 0.35rem 0.75rem;
+  font-size: 0.8rem;
+  cursor: pointer;
+  transition: background 0.15s;
+}
+.pg-btn:hover:not(:disabled) { background: var(--accent); color: #fff; }
+.pg-btn:disabled { opacity: 0.35; cursor: not-allowed; }
+
+.pg-info {
+  font-size: 0.8rem;
+  color: var(--muted);
+  padding: 0 0.5rem;
+}
+
 /* === FOOTER === */
 footer {
   text-align: center;
