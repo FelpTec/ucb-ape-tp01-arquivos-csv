@@ -164,7 +164,9 @@ main {
 .frac .den {
   font-size: 0.72rem;
   color: var(--text);
-  white-space: nowrap;
+  white-space: normal;
+  text-align: center;
+  word-break: break-word;
 }
 
 .frac .num {
@@ -286,3 +288,47 @@ footer {
 }
 footer a { color: var(--accent); text-decoration: none; }
 footer a:hover { text-decoration: underline; }
+
+/* === RESPONSIVIDADE === */
+@media (max-width: 640px) {
+  /* Header */
+  header { padding: 1rem 1.25rem; }
+  .header-inner h1 { font-size: 1.15rem; }
+
+  /* Main */
+  main { padding: 1rem 0.75rem; gap: 1rem; }
+
+  /* Card */
+  .card { padding: 1.25rem 1rem; }
+
+  /* Botões de fonte empilham verticalmente */
+  .source-options { flex-direction: column; }
+  .source-options .btn { width: 100%; justify-content: center; }
+
+  /* Tabs: rolagem horizontal se não couber */
+  .tabs { overflow-x: auto; flex-wrap: nowrap; padding-bottom: 2px; }
+  .tab  { white-space: nowrap; padding: 0.5rem 0.75rem; font-size: 0.8rem; }
+
+  /* Fórmulas: uma coluna */
+  .formulas-grid {
+    grid-template-columns: 1fr;
+  }
+
+  /* Fração: limita largura e permite quebra */
+  .frac { max-width: 100%; }
+  .frac .num,
+  .frac .den { font-size: 0.68rem; }
+
+  /* Filtro empilha verticalmente */
+  .filter-row { flex-direction: column; align-items: stretch; }
+  .filter-row input { width: 100%; }
+  .filter-row .btn  { width: 100%; justify-content: center; }
+
+  /* Resultado header empilha */
+  .result-header { flex-direction: column; gap: 0.5rem; align-items: flex-start; }
+  .btn-sm { width: 100%; justify-content: center; }
+
+  /* Paginação compacta */
+  .pagination { gap: 0.3rem; }
+  .pg-btn { padding: 0.3rem 0.55rem; }
+}
