@@ -31,6 +31,16 @@ header {
   border-bottom: 1px solid var(--border);
   padding: 1.5rem 2rem;
 }
+.header-inner {
+  display: flex;
+  align-items: center;
+  gap: 1.25rem;
+}
+.header-logo {
+  height: 48px;
+  width: auto;
+  flex-shrink: 0;
+}
 .header-inner h1 { font-size: 1.4rem; font-weight: 700; }
 .header-inner p  { color: var(--muted); font-size: 0.875rem; margin-top: 2px; }
 
@@ -293,6 +303,7 @@ footer a:hover { text-decoration: underline; }
 @media (max-width: 640px) {
   /* Header */
   header { padding: 1rem 1.25rem; }
+  .header-logo { height: 36px; }
   .header-inner h1 { font-size: 1.15rem; }
 
   /* Main */
